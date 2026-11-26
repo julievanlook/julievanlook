@@ -5,19 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julie Vanlook</title>
-<meta name="description" content="Julie Vanlook is an olfactory artist based in Brussels, working with scent as a temporal condition in which presence and absence are continuously produced, distributed, and withdrawn through space and time.
-">
-
+<meta name="description" content="Julie Vanlook is an olfactory artist based in Brussels, working with scent as a temporal condition in which presence and absence are continuously produced, distributed, and withdrawn through space and time.">
 
 <meta property="og:title" content="Julie Vanlook">
 <meta property="og:description" content="Julie Vanlook is a visual and olfactory artist based in Brussels.">
 <meta property="og:image" content="https://julievanlook.com/preview.jpg">
 <meta property="og:type" content="website">
 <meta name="keywords" content="Julie Vanlook, olfactory artist Belgium, scent artist Brussels, Belgian installation artist, geur kunstenaar België, olfactorisch kunstenaar, geurkunst, olfactieve kunst, geurwerk, geurkunstenaar">
- 
-    <link rel="shortcut icon" type="image/png" href="favicon.png">
 
-
+<link rel="shortcut icon" type="image/png" href="favicon.png">
 
 <style>
 
@@ -27,110 +23,75 @@
     box-sizing:border-box;
 }
 
-body {
-    font-family: "Helvetica LT Std", Helvetica, Arial, sans-serif;
-    background: white;
-    color: black;
-
-    padding: 33px 50px;
-
-    font-size: 11px;
-    line-height: 1.35;
-    font-weight: 400;
-
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-variant-ligatures: none;
-    font-stretch: normal;
-    font-style: normal;
-    letter-spacing: 1px;
-    text-align: left;
-    text-rendering: optimizeLegibility;
+body{
+    font-family:"Helvetica LT Std", Helvetica, Arial, sans-serif;
+    background:white;
+    color:black;
+    font-size:11px;
+    line-height:1.35;
+    font-weight:400;
+    letter-spacing:1px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    font-variant-ligatures:none;
+    text-rendering:optimizeLegibility;
 }
+
+a{ color:inherit; }
 
 
 /* =========================
-   LAYOUT
+   SIDEBAR (links, vast)
    ========================= */
 
-.container{
-    display:flex;
-    gap:40px;
-    align-items:flex-start;
-}
-
-.header{
-    display:flex;
-    gap:60px;
-    align-items:flex-start;
-    margin-bottom:25px;
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:300px;
+    padding:33px 0 33px 50px;
+    overflow-y:auto;
 }
 
 .name{
-    width:260px;
-    flex-shrink:0;
-
     font-size:11px;
-    line-height:1.1;
-
-    cursor:pointer;
-}
-
-.intro{
-    max-width:700px;
     line-height:1.35;
+    cursor:pointer;
+    width:fit-content;
+    margin-bottom:0;
 }
 
-
-/* =========================
-   TEMPORARY DEVELOPMENT MODE
-   ========================= */
-
-/*
-   The information, navigation and menu
-   are temporarily hidden while the website
-   is under development.
-*/
-
-.info,
-.menu{
-    display:none !important;
-}
-
-
-/* =========================
-   MENU
-   ========================= */
-
-.info{
-    margin-bottom:35px;
+/* quote, alleen op de startpagina, op dezelfde hoogte als JULIE VANLOOK */
+.intro{
+    max-width:420px;
+    line-height:1.45;
 }
 
 .menu{
     display:flex;
     flex-direction:column;
-    gap:6.5px;
+    gap:0;
 }
 
-.menu a{
+.menu > a{
     text-decoration:none;
-    color:black;
-
     cursor:pointer;
-
     display:block;
     width:fit-content;
+    margin-top:13px; /* ruimte tussen de groepen, zoals de lege regel in de referentie */
 }
 
-.menu a:hover{
+.menu > a:hover,
+.menu > a.active{
     opacity:.45;
 }
 
+/* titels onder works / scents */
 .dropdown{
     display:none;
-
-    margin-bottom:4px;
-    padding-left:10px;
+    margin:0;
+    padding-left:14px;
 }
 
 .dropdown.active{
@@ -139,31 +100,81 @@ body {
 
 .item{
     cursor:pointer;
-
-    margin-bottom:1px;
     width:fit-content;
+    margin-bottom:3px;
+    text-transform:uppercase;
 }
 
-.item:hover{
+.item:hover,
+.item.active{
     opacity:.45;
     font-style:italic;
 }
 
 
 /* =========================
-   CONTENT
+   MAIN (rechts)
    ========================= */
 
-.project-content{
-    max-width:900px;
+.main{
+    margin-left:300px;
+    min-height:100vh;
+    padding:33px 50px;
+
+    /* alles rechts begint op dezelfde hoogte als JULIE VANLOOK */
+    display:flex;
+    align-items:flex-start;
 }
 
 .content{
-    flex:1;
     width:100%;
-    max-width:none;
-    margin-top:0;
-    padding-right:0;
+}
+
+.grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:60px;
+}
+
+.card{
+    cursor:pointer;
+}
+
+.card:hover{
+    opacity:.6;
+}
+
+.thumb{
+    width:100%;
+    aspect-ratio:4 / 3;
+    background:#f0f0f0;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+.thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.card-title{
+    text-transform:uppercase;
+}
+
+.card-sub{
+    opacity:.55;
+}
+
+
+/* =========================
+   PROJECT / SCENT DETAIL
+   ========================= */
+
+.detail{
+    max-width:900px;
 }
 
 .image{
@@ -177,94 +188,740 @@ body {
 .image img{
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:contain;
+    object-position:left center;
     display:block;
 }
-
-
-/* =========================
-   CONTROLS
-   ========================= */
 
 .controls{
     margin-top:8px;
     margin-bottom:12px;
-
-    font-size:11px;
-
     display:flex;
     align-items:center;
-
-    letter-spacing:1px;
+    height:16px; /* vaste hoogte, zodat de tekst eronder altijd even hoog begint */
 }
 
-.image-count{
-    margin-right:8px;
+/* een lege controls-balk mag geen ruimte innemen boven grid, About en Contact */
+.controls:empty{ display:none; }
+
+/* scentcodes behouden hun kleine g */
+.scent{ text-transform:none !important; }
+
+.dropdown .item.scent{ font-variant-numeric:tabular-nums; }
+
+/* werk: onder de foto links titel/jaar/materialen, rechts de uitleg */
+.work{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    width:min(calc((100% * 5 + 120px) / 6), calc(76vh * 4 / 3));
 }
+
+/* foto bij een werk: hoogte gekoppeld aan het scherm, zodat de tekst eronder direct zichtbaar is */
+.image.empty{ background:#f0f0f0; }
+
+.image.wide{
+    /* maximaal tot het midden van de rechterfoto in het grid, maar nooit hoger dan 76% van het scherm, zodat de tekst eronder zichtbaar blijft */
+    width:min(calc((100% * 5 + 120px) / 6), calc(76vh * 4 / 3));
+    max-width:none;
+    aspect-ratio:4 / 3;
+}
+
+.work-info .year{ margin-bottom:3px; }
+
+/* scent: weinig tekst, dus onder elkaar in plaats van twee losse kolommen */
+.work.scent-page{
+    display:block;
+}
+
+.scent-page .work-info{ margin-bottom:18px; }
+
+.scent-page .work-text{
+    max-width:620px;
+}
+
+.scent-page .archive-row{
+    grid-template-columns:150px 1fr;
+    padding:3px 0;
+}
+
+.work-text p:last-child{ margin-bottom:0; }
+
+/* verwijzing naar een geur in de tekst van een werk */
+.scent-link{
+    cursor:pointer;
+}
+
+.scent-link:hover{ opacity:.45; }
+
+.about-grid a.dl{ text-decoration:none; }
+
+.about-grid a.dl:hover{ opacity:.45; }
+
+.image-count{ margin-right:8px; }
 
 .control-divider{
     display:inline-block;
-
     width:1px;
     height:7px;
-
     background:black;
-
-    vertical-align:middle;
-
     margin:0 4px;
 }
 
 button{
     background:none;
     border:none;
-
     cursor:pointer;
-
     font-size:11px;
     font-family:inherit;
-
-    padding:0;
-
     letter-spacing:1px;
+    padding:0;
 }
 
-button:hover{
-    opacity:.45;
-}
-
-
-/* =========================
-   DESCRIPTION
-   ========================= */
-
-.description{
-    max-width:none;
-    width:100%;
-
-    line-height:1.4;
-}
+button:hover{ opacity:.45; }
 
 .title{
-    font-weight:510;
-
+    font-weight:400;
     text-transform:uppercase;
-
     margin-bottom:3px;
 }
 
 .subtitle{
     margin-bottom:18px;
-    line-height:1.35;
 }
 
 .description p{
     margin:0 0 14px 0;
+    line-height:1.4;
 }
 
-.description .credits{
-    margin-top:22px;
-    line-height:1.35;
+.archive-row{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    padding:4px 0;
+    align-items:start;
+}
+
+.archive-label{ white-space:nowrap; }
+.archive-value{ white-space:pre-line; }
+
+
+/* =========================
+   ABOUT / CONTACT
+   ========================= */
+
+.contact{
+    max-width:760px;
+    line-height:1.45;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:80px;
+    width:100%;
+    line-height:1.45;
+}
+
+.about-grid p{ margin-bottom:22px; }
+
+.about-grid .head{ text-transform:uppercase; }
+
+.about-grid a,
+.contact a{
+    text-decoration:underline;
+}
+
+
+
+
+/* exposities: namen verschijnen naast de cursor bij hover */
+.expo[data-info]{ cursor:default; }
+
+#tip{
+    position:fixed;
+    display:none;
+    z-index:20;
+    max-width:260px;
+    padding:8px 10px;
+    background:white;
+    border:1px solid black;
+    line-height:1.4;
+    white-space:pre-line;
+    pointer-events:none;
+}
+
+/* touchscreens hebben geen hover: namen dan altijd tonen */
+@media (hover:none){
+    .expo[data-info]::after{
+        content:attr(data-info);
+        display:block;
+        white-space:pre-line;
+        margin-top:2px;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media(max-width:1100px){
+    .about-grid{ grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        position:static;
+        width:100%;
+        padding:25px 20px 0 20px;
+    }
+
+    .main{
+        margin-left:0;
+        min-height:0;
+        padding:25px 20px;
+    }
+
+    .main{
+        display:block;
+    }
+
+    .intro{ max-width:100%; }
+}
+
+@media(max-width:700px){
+    .grid{ grid-template-columns:repeat(2, 1fr); gap:20px; }
+    .about-grid{ grid-template-columns:1fr; gap:0; }
+    .archive-row{ grid-template-columns:100px 1fr; }
+    .work{ grid-template-columns:1fr; gap:20px; }
+    .image.wide, .work{ width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="name" onclick="home()">JULIE VANLOOK</div>
+
+    <div class="menu">
+
+        <a id="nav-works" onclick="showSection('works')">WORKS</a>
+        <div id="list-works" class="dropdown"></div>
+
+        <a id="nav-scents" onclick="showSection('scents')">SCENTS</a>
+        <div id="list-scents" class="dropdown"></div>
+
+        <a id="nav-about" onclick="showAbout()">ABOUT</a>
+
+        <a id="nav-contact" onclick="showContact()">CONTACT</a>
+
+    </div>
+
+</div>
+
+<div id="tip"></div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+    <div class="content">
+
+        <div class="intro" id="intro">
+            “Presence can be sensed through what is already disappearing.”
+        </div>
+
+        <div id="imageContainer" class="image"><img id="projectImage"></div>
+        <div id="controls" class="controls"></div>
+        <div id="description" class="description"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   DATA — SCENTS
+   ========================= */
+
+const archive = [
+{
+number:"g.ZV.09",
+code:"gzv09",
+images:[],
+image:"",
+archive:"2690009",
+date:"2026",
+classification:"Immaterial Sculpture",
+description:``,
+material:"white musk accord, 3-methyl-5-(2,2,3-trimethylcyclopent-3-en-1-yl)pent-4-en-2-ol, Castor canadensis extract, Juniperus oxycedrus tar, milk and honey accord, 1H-indole",
+presented:"Dead Salt Sea, ST.SOUCI, Brussels, BE, 2026\nCurated by Lorenzo Csontos"
+},
+{
+number:"g.JV.01",
+code:"gjv01",
+images:["g.JV.01.jpg"],
+image:"g.JV.01.jpg",
+archive:"2650001",
+date:"2026",
+classification:"Immaterial Sculpture",
+origin:"J. Vanlook",
+description:`Residual presence`,
+material:"Personal trace extraction. Five-month maceration process.",
+presented:"The Never Ending, Hoste-Huis, Hasselt, BE, 2026",
+curated:"Gert De Clercq"
+},
+{
+number:"g.PP.10",
+code:"gpp10",
+images:[],
+image:"",
+archive:"2640010",
+date:"2026",
+classification:"Immaterial Sculpture",
+description:`A fabricated memory`,
+material:"ethylene brassylate, OTNE, Ebanol, 2-phenylethyl phenylacetate, pear accord, bubble gum accord",
+presented:"Between Living and Making, Tine Loncin, Brussels, BE, 2026\nCurated by Lou Van Hende\n\nFun Fun, ZsenneArtlab, Brussels, 2026"
+},
+{
+number:"g.MB.03",
+code:"gmb03",
+images:[],
+image:"",
+archive:"2520003",
+date:"2025",
+classification:"Immaterial Sculpture",
+description:`A loved one`,
+material:"birch tar, castoreum, 2,3,3-trimethylindan-1-one, Tobacarol, Ebanol",
+presented:"The Shape of a Memory, Westrand, Dilbeek, BE, 2026\nCurated by STORMOPKOMST\n\nAll That Was Left Was the Ache, Pilar, Brussels, BE, 2026\nCurated by Maarten Vanermen\n\nGRAD’show, Luca School of Arts Brussels, BE, 2025"
+},
+{
+number:"g.NA.07",
+code:"gna07",
+images:[],
+image:"",
+archive:"2525007",
+date:"2025",
+classification:"Immaterial Sculpture",
+description:`Moist ground and crushed leaves`,
+material:"cis-3-hexen-1-ol, (Z)-hex-3-enal, patchoulol, khusimol, trans-1,10-dimethyl-trans-9-decalol, atranol, cedrol, chinoline (1-azanaftaleen), ambroxan, cascalone",
+presented:"As If More Could Save Us, Kunsthal Ghent, Ghent, BE, 2026\nCurated by Curatorial Studies\n\nThe Shape of a Memory, Westrand, Dilbeek, BE, 2026\nCurated by STORMOPKOMST\n\nGRAD’show, Luca School of Arts Brussels, BE, 2025"
+},
+{
+number:"g.AV.03",
+code:"gav03",
+images:[],
+image:"",
+archive:"2530003",
+date:"2025",
+classification:"Immaterial Sculpture",
+description:`Father's car`,
+material:"2,6,6-trimethylcyclohexa-1,3-dieen-1-carbaldehyde, menthol, 1-(2,3,8,8-tetramethyl-1,2,3,4,5,6,7,8-octahydronaftaleen-2-yl) ethanon, campholenyl-methylbutenol-derivaat, cedrol, [accoord: o.a. β-damascenon en solanon], ambroxan",
+presented:"The Shape of a Memory, Westrand, Dilbeek, BE, 2026\nCurated by STORMOPKOMST\n\nGRAD’show, Luca School of Arts Brussels, BE, 2025"
+},
+{
+number:"g.OH.02",
+code:"goh02",
+images:[],
+image:"",
+archive:"2530002",
+date:"2025",
+classification:"Immaterial Sculpture",
+description:`Burned wood. Warm smoke`,
+material:"cedrol, 2-methoxyfenol, 4-hydroxy-3-methoxybenzaldehyde",
+presented:"The Shape of a Memory, Westrand, Dilbeek, BE, 2026\nCurated by STORMOPKOMST\n\nGRAD’show, Luca School of Arts Brussels, BE, 2025"
+},
+{
+number:"g.SLF.05",
+code:"gslf05",
+images:[],
+image:"",
+archive:"2560004",
+date:"2025",
+classification:"Immaterial Sculpture",
+description:`Green stems. Garden soil`,
+material:"cis-3-hexen-1-ol, tomatine-/sesquiterpeenfracties, methyl-N-methylanthranilaat, (Z)-hex-3-enal, [accoord: o.a. eikellacton ((4R,5R)-5-butyl-4-methyloxolan-2-on), vanilline, guajacol, cresolen, xylenolen, 1-(2,3,8,8-tetramethyl-1,2,3,4,5,6,7,8-octahydronaftaleen-2-yl)ethanon",
+presented:"Everything Has To Go, GIFTSHOP, Ghent, BE, 2025"
+},
+{
+number:"g.BL.04",
+code:"gbl04",
+images:[],
+image:"",
+archive:"24120004",
+date:"2024",
+classification:"Immaterial Sculpture",
+description:`Fresh manure. Wet soil. Animal presence`,
+material:"guajacol, cresolen, xylenolen (Z)-9-hexadeceen-1,16-dion, cumarine, 1H-indool",
+presented:"The Shape of a Memory, Westrand, Dilbeek, BE, 2026\nCurated by STORMOPKOMST\n\nGRAD’show, Luca School of Arts Brussels, BE, 2025"
+},
+{
+number:"g.WO.04",
+code:"gwo04",
+images:[],
+image:"",
+archive:"24110004",
+date:"2024",
+classification:"Immaterial Sculpture",
+description:`Wooden furniture`,
+material:"Cinnamon, Tonka Bean, Tobacco accord, Leather accord, Orange, Pink Pepper, Coffee, Coumarin",
+presented:"GRAD'show, Luca School of Arts Brussels (2025)"
+}
+
+];
+
+/* =========================
+   DATA — WORKS
+   ========================= */
+
+const projects = {
+
+ear:{
+images:["I_Put_It_Up_to_My_Ear__but_I_Couldn_t_Hear_Anything_2026_1.jpg","I_Put_It_Up_to_My_Ear__but_I_Couldn_t_Hear_Anything_2026_2.jpg","I_Put_It_Up_to_My_Ear__but_I_Couldn_t_Hear_Anything_2026_3.jpg"],
+title:"I PUT IT UP TO MY EAR, BUT I COULDN’T HEAR ANYTHING",
+year:"2026",
+subtitle:`stainless steel, fan, ESP32 microcontroller, programmable timer, wiring, cable connectors, mounting hardware, air, ‘g.OB.04’ scent composition (furanoeudesma-1,3-dieen, suederal, 2-acetyl-1-pyrroline, β-damascenon, guajacol, β-caryofylleen, cinnamylcinnamaat, ambroxan, labdaan-diterpenen)<br>113 x 113 cm`,
+text:`
+<p>Presented in Contrails (2026) at Tussenruimte Berchem, Antwerp, curated by Liesbeth Vanderkinderen, the installation uses a rhythmic grid of ventilators to disperse scent molecules throughout the space, linking each scent to the coordinates and spatial position of the location.</p>
+`
+},
+
+reservoir:{
+images:[],
+title:"RESERVOIR",
+year:"2026",
+subtitle:`Antari Z-800 III, aluminum tube, LED, cotton fabric, transparent foil, sulfur, distilled water, ‘g.ZV.09’ scent composition (white musk accord, 3-methyl-5-(2,2,3-trimethylcyclopent-3-en-1-yl)pent-4-en-2-ol, Castor canadensis extract, Juniperus oxycedrus tar, milk and honey accord, 1H-indole), air, DEH3, wood, condensation, AXEO 10A<br>variable dimensions<br>audio 08’00”`,
+text:`
+<p>A collaborative work with Iana De Rop, Adèle Sweetlove and Julie Vanlook presented in Dead Salt Sea (2026), curated by Lorenzo Csontos at St.Souci, Brussels, as part of Brussels Art Week / Rendez-Vous.</p>
+
+<p>The body is washed because it is dirty, because it might become dirty, because there is no certainty that it is clean. The desire for cleanliness remains bound to the possibility of dirt, until the distinction between the two begins to dissolve. Washing becomes a repeated gesture, caught between reassurance and the persistent suspicion that the body is never entirely clean. The installation takes the bathhouse as its starting point, a space where bodily care unfolds alongside exposure to others. Heat, moisture, scent and residue give form to a presence that is not always visible. The architecture becomes part of the work, shaped by the gestures and conditions associated with washing, waiting and being together. Water fills the basins, condensation gathers on the windows, and a trace of perspiration lingers in the room. Steps suggest a place to sit, to wait, to sweat. A shower curtain divides the space, obscuring what lies behind it while leaving open the possibility of something taking place. Wooden grids open towards the basement, allowing sounds from below to enter the space above, connecting the visible interior to what remains out of sight. The familiar setting shifts between intimacy and exposure. Gestures usually confined to the private sphere take place within a shared space, where the body is both subject to its own rituals and exposed to others.</p>
+
+<p>Installation views by Silvia Cappellari</p>
+`
+},
+
+cesttoi:{
+images:["eetkamer1_jv.jpg","eetkamertijdslabel.jpg"],
+title:"C’EST TOI QUI PARS",
+year:"2026",
+subtitle:`stainless steel, fan, ESP32 microcontroller, programmable timer, wiring, cable connectors, mounting hardware, air, ‘g.JV.01’ (tincture of body odor)<br>variable dimensions`,
+text:`
+<p>A trace of bodily presence is dispersed throughout the rooms of Hoste-Huis through a ventilation system. The installation consists of a material that unfolds through air, movement, and time. Acting as a sculptural lung, the system draws in, releases, and redistributes what would normally fade from a space. The work explores presence as a condition that emerges through transformation and persists only through its gradual withdrawal.</p>
+
+<p>Presented in The Never Ending (2026) at Hoste-Huis, Hasselt, curated by Gert De Clercq.</p>
+
+<p>Supported by NOCTUA AT.</p>
+`
+},
+
+pearls:{
+images:["JVpinkpearls.jpg"],
+title:"PINK PEAR(L)S",
+year:"2026",
+subtitle:`stainless steel, glass, air, ‘g.PP.10’ scent composition (ethylene brassylate, OTNE, Ebanol, 2-phenylethyl phenylacetate, pear accord, bubble gum accord)<br>4 x 4 cm`,
+text:`
+<p>In Pink Pear(l)s, the work disperses beyond its material source, shifting from something tangible to something remembered. It lingers between presence and disappearance, asking what remains when something can no longer be sensed.</p>
+
+<p>Pink Pear(l)s was presented in Between Living and Making (2026) at Tine Loncin’s in Brussels, as part of Brussels Design Week, curated by Lou Van Hende. It was also presented in Fun, Fun (2026), a collaborative exhibition with Johanna Bulens at ZsenneArtlab, Brussels.</p>
+`
+},
+
+left:{
+images:["left.jpg","leftcloseup.jpg"],
+title:"LEFT",
+year:"2026",
+subtitle:`wood, metal, ‘g.MB.03’ scent composition (birch tar, castoreum, 2,3,3-trimethylindan-1-one, Tobacarol, Ebanol)<br>30 × 26 × 110 cm`,
+text:`
+<p>Presented in All That Was Left Was The Ache (2026) at Pilar Brussels, curated by Maarten Vanermen. The work holds a composed scent based on the artist’s grandmother, which gradually disperses into the space, leaving a metal imprint as its material remainder.</p>
+`
+},
+
+memory:{
+images:["De Geur van Herinnering_Julie Vanlook_03.jpg"],
+title:"SCENT MEMORY",
+year:"2025",
+subtitle:`wood, metal, lipstick-shaped relief, scent composition g.AV.03, g.BL.04, g.MB.03, g.NA.07, g.OH.02, g.WO.04, variable dimensions`,
+text:``
+}
+
+};
+
+/* volgorde + korte titel voor het menu en de grid */
+const worksList = [
+    { id:"ear",     label:"I Put It Up to My Ear, but I Couldn’t Hear Anything", year:"2026" },
+    { id:"reservoir", label:"Reservoir",        year:"2026" },
+    { id:"cesttoi", label:"C'est toi qui pars", year:"2026" },
+    { id:"pearls",  label:"Pink pear(l)s",      year:"2026" },
+    { id:"left",    label:"Left",               year:"2026" },
+    { id:"memory",  label:"Scent memory",       year:"2025" }
+];
+
+let currentProject = null;
+let currentImage = 0;
+
+
+/* =========================
+   HELPERS
+   ========================= */
+
+const $ = id => document.getElementById(id);
+
+/* ZET OP false OM DE PAGINA'S WEER ZICHTBAAR TE MAKEN */
+const OFFLINE = false;
+
+/* TEST: toont deze foto in alle scentvakken zonder eigen foto. Zet op "" om uit te zetten */
+const TEST_SCENT_IMAGE = "scent-test.png";
+
+function showOffline(navId){
+    resetView();
+    hideIntro();
+    openList(null);
+    setActiveNav(navId);
+    $("description").innerHTML = `<p>TEMPORARILY OFFLINE</p>`;
+}
+
+function resetView(){
+    currentProject = null;
+    currentImage = 0;
+    $("imageContainer").style.display = "none";
+    $("imageContainer").classList.remove("wide");
+    $("imageContainer").classList.remove("empty");
+    $("controls").innerHTML = "";
+    $("description").innerHTML = "";
+    $("main").classList.remove("grid-mode");
+}
+
+function setActiveNav(id){
+    document.querySelectorAll(".menu > a").forEach(a => a.classList.remove("active"));
+    if(id && $(id)) $("nav-" + id.replace("nav-","")) && $("nav-" + id.replace("nav-","")).classList.add("active");
+}
+
+function setActiveItem(key){
+    document.querySelectorAll(".item").forEach(i => {
+        i.classList.toggle("active", i.dataset.key === key);
+    });
+}
+
+function openList(name){
+    document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("active"));
+    if(name) $("list-" + name).classList.add("active");
+}
+
+function hideIntro(){ $("intro").style.display = "none"; }
+function showIntro(){ $("intro").style.display = "block"; }
+
+
+/* =========================
+   MENU OPBOUWEN
+   ========================= */
+
+function buildMenus(){
+
+    $("list-works").innerHTML = worksList.map(w =>
+        `<div class="item" data-key="${w.id}" onclick="openProject('${w.id}')">${w.label}</div>`
+    ).join("");
+
+    $("list-scents").innerHTML = archive.map(s =>
+        `<div class="item scent" data-key="${s.code}" onclick="openScent('${s.code}')">${s.number}</div>`
+    ).join("");
+}
+
+
+/* =========================
+   HOME
+   ========================= */
+
+function home(){
+    resetView();
+    showIntro();
+    openList(null);
+    setActiveNav(null);
+}
+
+
+/* =========================
+   SECTIE: WORKS / SCENTS
+   titels links onder het menu + grid van 3 rechts in het midden
+   ========================= */
+
+function showSection(name){
+
+    if(OFFLINE){ showOffline("nav-" + name); return; }
+
+    resetView();
+    hideIntro();
+    openList(name);
+    setActiveNav("nav-" + name);
+    setActiveItem(null);
+
+    let cards = "";
+
+    if(name === "works"){
+        cards = worksList.map(w => {
+            const p = projects[w.id];
+            const img = p.images && p.images[0]
+                ? `<img src="${p.images[0]}" alt="">` : "";
+            return `
+            <div class="card" onclick="openProject('${w.id}')">
+                <div class="thumb">${img}</div>
+                <div class="card-title">${w.label}</div>
+            </div>`;
+        }).join("");
+    }
+
+    if(name === "scents"){
+        cards = archive.map(s => {
+            const first = (s.images && s.images[0]) || s.image || TEST_SCENT_IMAGE;
+            const img = first ? `<img src="${first}" alt="">` : "";
+            return `
+            <div class="card" onclick="openScent('${s.code}')">
+                <div class="thumb">${img}</div>
+                <div class="card-title scent">${s.number}</div>
+            </div>`;
+        }).join("");
+    }
+
+    $("main").classList.add("grid-mode");
+    $("description").innerHTML = `<div class="grid">${cards}</div>`;
+    $("description").style.width = "100%";
+}
+
+
+/* =========================
+   PROJECT (WORK)
+   ========================= */
+
+function openProject(id){
+
+    const p = projects[id];
+    if(!p) return;
+
+    hideIntro();
+    openList("works");
+    setActiveNav("nav-works");
+    setActiveItem(id);
+
+    $("main").classList.remove("grid-mode");
+    $("description").style.width = "";
+
+    currentProject = p;
+    currentImage = 0;
+    render();
+}
+
+/* g.XX.00 in een tekst wordt een link naar die geur (alleen als hij in de lijst staat) */
+function linkScents(html){
+    return (html || "").replace(/g\.([A-Z]{2,3})\.(\d{2})/g, function(match, a, b){
+        const code = ("g" + a + b).toLowerCase();
+        if(!archive.some(s => s.code === code)) return match;
+        return `<a class="scent-link" onclick="openScent('${code}')">${match}</a>`;
+    });
+}
+
+function render(){
+
+    if(!currentProject) return;
+
+    $("imageContainer").style.display = "block";
+    $("imageContainer").classList.add("wide");
+
+    if(currentProject.images && currentProject.images.length > 0){
+        $("imageContainer").classList.remove("empty");
+        $("projectImage").style.display = "block";
+        $("projectImage").src = currentProject.images[currentImage];
+    } else {
+        /* nog geen foto: grijs vlak op dezelfde plek */
+        $("imageContainer").classList.add("empty");
+        $("projectImage").style.display = "none";
+        $("projectImage").removeAttribute("src");
+    }
+
+    if(currentProject.scent){
+
+        const sc = currentProject.scent;
+        const row = (label, value) => value !== undefined
+            ? `<div class="archive-row"><div class="archive-label">${label}</div><div class="archive-value">${value}</div></div>`
+            : "";
+        const presented = sc.presented === undefined ? undefined
+            : sc.presented + (sc.curated ? "\nCurated by " + sc.curated : "");
+
+        $("description").innerHTML = `
+            <div class="work scent-page">
+                <div class="work-info">
+                    <div class="title scent">${sc.number}</div>
+                </div>
+                <div class="work-text">
+                    ${row("Date", sc.date)}
+                    ${row("Classification", sc.classification)}
+                    ${row("Material", sc.material)}
+                    ${row("Presented", presented)}
+                </div>
+            </div>`;
+
+    } else {
+
+        $("description").innerHTML = `
+            <div class="work">
+                <div class="work-info">
+                    <div class="title">${currentProject.title}${currentProject.year ? " (" + currentProject.year + ")" : ""}</div>
+                    <div class="subtitle">${linkScents(currentProject.subtitle)}</div>
+                </div>
+                <div class="work-text">${linkScents(currentProject.text)}</div>
+            </div>`;
+    }
+
+    if(currentProject.images && currentProject.images.length > 1){
+        $("controls").innerHTML = `
+            <span class="image-count">${currentImage + 1} of ${currentProject.images.length}</span>
+            <button onclick="prevImage()">previous</button>
+            <span class="control-divider"></span>
+            <button onclick="nextImage()">next</button>`;
+    } else {
+        /* één foto of nog geen foto: lege balk met dezelfde hoogte */
+        $("controls").innerHTML = "<span>&nbsp;</span>";
+    }
+}
+
+function nextImage(){
+    if(!currentProject) return;
+    currentImage = (currentImage + 1) % currentProject.images.length;
+    render();
+}
+
+function prevImage(){
+    if(!currentProject) return;
+    currentImage = (currentImage - 1 + currentProject.images.length) % currentProject.images.length;
+    render();
+}
+
+
+/* =========================
+   SCENT (DETAIL)
+   ========================= */
+
+function openScent(code){
+
+    const sc = archive.find(a => a.code === code);
+    if(!sc) return;
+
+    resetView();
+    hideIntro();
+    openList("scents");
+    setActiveNav("nav-scents");
+    setActiveItem(code);
+
+    currentProject = {
+        images: sc.images || (sc.image ? [sc.image] : []),
+        scent: sc
+    };
+    currentImage = 0;
+    render();
 }
 
 
@@ -272,118 +929,110 @@ button:hover{
    ABOUT
    ========================= */
 
-.about{
-    max-width:760px;
+function showAbout(){
 
-    line-height:1.45;
+    if(OFFLINE){ showOffline("nav-about"); return; }
 
-    margin-top:-20px;
-}
+    resetView();
+    hideIntro();
+    openList(null);
+    setActiveNav("nav-about");
 
-.about p{
-    margin-bottom:22px;
-}
+    $("description").innerHTML = `
 
-.about a{
-    color:black;
-    text-decoration:underline;
-}
+<div class="about-grid">
 
-.about em{
-    font-style:italic;
-}
+<!-- KOLOM 1: tekst -->
+<div>
 
-.separator{
-    margin:22px 0;
-}
+<p>
+Julie Vanlook (b. 2003) is an olfactory artist based in Brussels. Her practice begins with scent as a material that cannot be fixed, owned, or fully contained. Working through processes of extraction, composition, and diffusion, she creates situations in which invisible traces become temporarily present.
+</p>
 
+<p>
+Vanlook’s works unfold through duration, proximity, and encounter. They move between the intimate and the shared, using scent to activate memories, bodies, and spaces without prescribing a singular meaning. By treating smell as both residue and transformation, her practice considers how presence can be sensed through what is already disappearing.
+</p>
 
-/* =========================
-   ARCHIVE
-   ========================= */
+<p>
+<a class="dl" href="portfolio.pdf" download>[Download portfolio in PDF]</a><br>
+<a class="dl" href="cv.pdf" download>[Download CV in PDF]</a>
+</p>
 
-.archive-grid{
-    display:grid;
+</div>
 
-    grid-template-columns:repeat(3,1fr);
+<!-- KOLOM 2: press, talks, awards, education -->
+<div>
 
-    column-gap:80px;
-    row-gap:60px;
+<p class="head">PROGRAMMES</p>
 
-    width:100%;
-    max-width:none;
+<p>Apprentice / Master Programme<br>Kunstpodium T, Tilburg (NL)<br>2026 - 2027</p>
 
-    margin-top:-20px;
-}
+<p class="head">PRESS &amp; PUBLICATIONS</p>
 
-.archive-item{
-    cursor:pointer;
-}
+<p>Kuba Paris: Dead Salt Sea<br>2026</p>
 
-.archive-item:hover{
-    opacity:.60;
-}
+<p>Daily Lazy: Dead Salt Sea<br>2026</p>
 
-.archive-hover-image{
-    width:100%;
+<p>Kunstletters Magazine #031<br>2025</p>
 
-    aspect-ratio:1 / 1;
+<p>Flanders DC: The Design Class of 2025<br>2025</p>
 
-    object-fit:cover;
+<p class="head">TALKS</p>
 
-    display:none;
+<p>Panel Discussion, Modemuseum Hasselt<br>2026</p>
 
-    margin-bottom:10px;
-}
+<p>Guest Speaker, Kunstletters Live #031<br>2025</p>
 
-.archive-item:hover .archive-hover-image{
-    display:block;
-}
+<p class="head">AWARDS</p>
 
-.archive-number{
-    font-size:14px;
+<p>Visual Communication Graduation Award Merit Award<br>NewOne Awards, Shanghai (CN)<br>2026</p>
 
-    line-height:1.1;
+<p class="head">EDUCATION</p>
 
-    letter-spacing:2px;
+<p>Master in Fine Arts: Olfactory Art<br>PXL MAD Hasselt<br>2025 - 2026</p>
 
-    font-weight:500;
+<p>Master Media and Information Design<br>Luca School of Arts Brussels<br>2024 - 2025</p>
 
-    margin-bottom:10px;
-}
+<p>Bachelor Media and Information Design<br>Luca School of Arts Brussels<br>2021 - 2024</p>
 
-.archive-title{
-    margin-bottom:10px;
+</div>
 
-    text-transform:uppercase;
+<!-- KOLOM 3: exhibitions -->
+<div>
 
-    letter-spacing:1px;
-}
+<p class="head">EXHIBITIONS</p>
 
-.archive-table{
-    width:100%;
+<p class="expo" data-info="with Ine Kools, Cianti Whang, Julie Vanlook, Raphael Malfliet &amp; Marten Buyl (EXTANT)&#10;curated by Liesbeth Vanginderdeuren">Contrails<br>2026/10/17 — 2026/10/24<br>Tussenruimte, Berchem<br>Group</p>
 
-    border-top:1px solid #fff;
-}
+<p class="expo" data-info="with Noah Balon, Mesence, Adrien Milon, Nicolas Rombouts, Mathias Sauvey, Ella Vandoorn Ballon, Nero Van Gestel, Julie Vanlook &amp; Loan Verbanck&#10;curated by Lou Van Hende">Between Living and Making<br>2026/09/24 — 2026/10/04<br>Tine Loncin, Brussels<br>Group<br>(part of Brussels Design Week)</p>
 
-.archive-row{
-    display:grid;
+<p class="expo" data-info="with Julie Vanlook, María Saygua André &amp; Lika Avruzki&#10;curated by STORMOPKOMST">The Shape Of A Memory<br>2026/09/14 — 2026/09/22<br>Westrand, Dilbeek<br>Group</p>
 
-    grid-template-columns:130px 1fr;
+<p class="expo" data-info="with Iana De Rop, Adèle Sweetlove &amp; Julie Vanlook&#10;curated by Lorenzo Csontos">Dead Salt Sea<br>2026/09/10 — 2026/10/01<br>ST.SOUCI, Brussels<br>Group<br>(part of Brussels Art Week with Rendez-Vous)</p>
 
-    border-bottom:1px solid #fff;
+<p class="expo" data-info="curated by Gert De Clercq">The Never Ending<br>2026/06/19 — 2026/06/22<br>Hoste-Huis, Hasselt<br>Group</p>
 
-    padding:4px 0;
+<p class="expo" data-info="with Johanna Bulens">Fun, Fun<br>2026/04/08 — 2026/04/11<br>Zsenne Artlab, Brussels<br>Duo</p>
 
-    align-items:start;
-}
+<p class="expo" data-info="with Danai Anesiadou, Pélagie Gbaguidi, Mélina Ghorafi, Leto Keunen, Julie Vanlook, Susu Laroche &amp; Pàpoo Thibau&#10;curated by Curatorial Studies (KASK)">As If More Could Save Us<br>2026/03/05 — 2026/04/02<br>Kunsthal, Ghent<br>Group</p>
 
-.archive-label{
-    white-space:nowrap;
-}
+<p class="expo" data-info="with Aurélie Bayad, Manon Teirlynck, Justine Cappelle, Sydney Burgstra, Julie Vanlook, Arthur Dufoor &amp; Hannah Hoebeke&#10;curated by Maarten Vanermen">All That Was Left Was The Ache<br>2026/03/05 — 2026/04/02<br>Pilar, Brussels<br>Group</p>
 
-.archive-value{
-    white-space:pre-line;
+<p class="expo" data-info="with Kaat Claes, Bert Bogaertd, Julie Vanlook &amp; Fiachra McCarthy">Everything Has To Go<br>2025/07/18 — 2025/07/27<br>Giftshop, Ghent<br>Group</p>
+
+<p class="expo">GRAD’show<br>2025/06/27 — 2025/06/29<br>LUCA School of Arts, Brussels<br>Group</p>
+
+<p class="expo" data-info="curated by Johan Vanlooveren">Here Be Dragons<br>2025/02/20 — 2025/02/21<br>Terrarium, Brussels<br>Group</p>
+
+<p class="expo" data-info="curated by Jan Pillaert, Peter Jacquemyn &amp; Klaas Verpoest">Common Grounds<br>2024/12/12<br>BacArtLab, Leuven<br>Event</p>
+
+<p class="expo">Caravella<br>2024/05/04<br>U.square, Brussels<br>Event</p>
+
+</div>
+
+</div>
+
+`;
 }
 
 
@@ -391,1006 +1040,71 @@ button:hover{
    CONTACT
    ========================= */
 
-.contact{
-    margin-top:-20px;
-}
+function showContact(){
 
-.contact a{
-    color:black;
-    text-decoration:underline;
-}
+    if(OFFLINE){ showOffline("nav-contact"); return; }
 
-.contact a:hover{
-    color:gray;
-}
-
-
-/* =========================
-   TABLET
-   ========================= */
-
-@media(max-width:1100px){
-
-    .archive-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-}
-
-
-/* =========================
-   MOBILE
-   ========================= */
-
-@media(max-width:700px){
-
-    body{
-        padding:25px 20px;
-    }
-
-    .archive-grid{
-        grid-template-columns:1fr;
-
-        gap:35px;
-
-        margin-top:25px;
-    }
-
-    .archive-number{
-        font-size:14px;
-
-        letter-spacing:2px;
-    }
-
-    .archive-row{
-        grid-template-columns:100px 1fr;
-    }
-
-}
-
-
-/* =========================
-   SMALL SCREENS
-   ========================= */
-
-@media(max-width:900px){
-
-    .container{
-        flex-direction:column;
-    }
-
-    .header{
-        flex-direction:column;
-
-        gap:15px;
-    }
-
-    .name{
-        width:100%;
-    }
-
-    .intro{
-        max-width:100%;
-    }
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="container">
-
-<!-- SIDEBAR -->
-
-<div class="sidebar">
-
-<div class="header">
-
-    <div class="name" onclick="home()">
-        JULIE VANLOOK
-    </div>
-
-    <div class="intro" id="intro">
-    This site is temporarily offline.
-</div>
- 
-    
-
-</div>
-
-<div class="info">
-
- Visual & Olfactory Artist<br>
- Based in Brussels, Belgium
-
-
-</div>
-
-<div class="menu">
-
-
-
-<!-- SCENTS -->
- 
-<a onclick="showArchive()">
-   SCENT INDEX
-</a>
-
-<div
-id="scents"
-class="dropdown">
-
-<div
-class="item"
-onclick="openProject('gav03')">
-
-g.AV.03
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gbl04')">
-
-g.BL.04
-
-</div>
-
- <div
-class="item"
-onclick="openProject('gjv01')">
-
-g.JV.01
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gmb03')">
-
-g.MB.03
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gna07')">
-
-g.NA.07
-
-</div>
-
-<div
-class="item"
-onclick="openProject('goh02')">
-
-g.OH.02
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gpp10')">
-
-g.PP.10
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gslf05')">
-
-g.SLF.05
-
-</div>
-
-<div
-class="item"
-onclick="openProject('gwo04')">
-
-g.WO.04
-
-</div>
-
-</div>
-
-<!-- WORKS -->
-
- <a onclick="toggleMenu('works')">
-WORKS
-</a>
-
-<div
-id="works"
-class="dropdown">
-
-<div
-class="item"
-onclick="openProject('cesttoi')">
-
-C'EST TOI QUI PARS
-
-</div>
-
-<div
-class="item"
-onclick="openProject('pearls')">
-
-PINK PEAR(L)S
-
-</div>
-
-<div
-class="item"
-onclick="openProject('left')">
-
-LEFT
-
-</div>
-
- <div
-class="item"
-onclick="openProject('sm')">
-
-SCENT MEMORY
-
-</div>
-
-</div>
-<!-- PUBLICATIONS -->
-
-<a onclick="toggleMenu('publications')">
-PUBLICATIONS
-</a>
-
-<div
-id="publications"
-class="dropdown">
-
-<div
-class="item"
-onclick="openProject('0520')">
-
-05'20"
-
-</div>
-
-</div>
-
-<!-- ABOUT -->
-
-<a onclick="showAbout()">
-ABOUT
-</a>
-
- <!-- CONTACT -->
-
-<a onclick="showContact()">
-CONTACT
-</a>
-
-</div>
-
-</div>
-
-<!-- CONTENT -->
-
-<div class="content">
-
-<div
-id="imageContainer"
-class="image">
-
-<img id="projectImage">
-
-</div>
-
-<div
-id="controls"
-class="controls">
-
-</div>
-
-<div
-id="description"
-class="description">
-
-</div>
-
-</div>
-
-</div>
-
-<script>
- const archive = [
-{
-number:"g.JV.01",
-code:"gJV01",
-image:"g.JV.01.jpg",
-archive:"2650001",
-date:"2026",
-classification:"Immaterial Sculpture",
-origin: 'J. Vanlook',
-description:`Residual presence`,
-material:"Personal trace extraction. Five-month maceration process.",
-presented:"The Never Ending, Hoste-Huis Hasselt (2026)"
-},
-{
-number:"g.PP.10",
-code:"gpp10",
-archive:"2640010",
-date:"2026",
-classification:"Immaterial Sculpture",
-description:`A fabricated memory`,
-material:"Ethylene Brassylate, ISO E Super, Ebanol, Phenethyl Phenylacetate, Pear Accord, Bubble Gum Accord, Dark Ambergris, Patchouli",
-presented: "Fun Fun, ZsenneArtlab Brussels (2026)"
-  },
-  {
-number:"g.MB.03",
-code:"gMB03",
-archive:"2520003",
-date:"2025",
-classification:"Immaterial Sculpture",
-description:`A loved one`,
-material:"Birch Tar, Cade, Tobacco accord, Guaiac Wood, Sandalwood, Java Vetiver, Safranal, Patchouli, Ambergris accord, Castoreum",
-presented: "All That Was Left Was the Ache, Pilar Brussels (2026) & GRAD'show, Luca School of Arts Brussels (2025)"
-  },
-  {
-number:"g.NA.07",
-code:"gna07",
-archive:"2525007",
-date:"2025",
-classification:"Immaterial Sculpture",   
-description:`Moist ground and crushed leaves`,
-material:"Hexeenol, cis-3-Hexenal, Patchouli, Vetiver, Geosmin, Oakmoss, Cedarwood, Quinoline, Ambroxan, Cascalone",
-presented: "As If More Could Save Us, Kunsthal Ghent (2026) & GRAD'show, Luca School of Arts Brussels (2025)"
-  },
-{
-number:"g.AV.03",
-code:"gAV03",
-archive:"2530003",
-date:"2025",
-classification:"Immaterial Sculpture",
-description:`Father's car`,
-material:"Safranal, Suede accord, Peppermint, ISO E Super, Ebanol, Cedarwood, Tobacco accord, Ambroxan, Ambergris accord",
-presented: "GRAD'show, Luca School of Arts Brussels (2025)"
-}, 
-  {
-number:"g.OH.02",
-code:"gOH02",
-archive:"2530002",
-date:"2025",
-classification:"Immaterial Sculpture",
-description:`Burned wood. Warm smoke`,
-material:"Cedarwood, Guaiacol, Birch Tar, Vanilla",
-presented: "GRAD'show, Luca School of Arts Brussels (2025)"
-  },
-  {
-number:"g.SLF.04",
-code:"gSLF04",
-archive:"2560004",
-date:"2025",
-classification:"Immaterial Sculpture",
-description:`Green stems. Garden soil`,
-material:"Tomato Leaf accord, Green Mandarin, cis-3-Hexenal, Whiskey aroma, Birch Tar, ISO E Super",
-presented: "Everything Has To Go, Giftshop Ghent (2025)"
-  },
-{
-number:"g.BL.04",
-code:"gBL04",
-archive:"24120004",
-date:"2024",
-classification:"Immaterial Sculpture",
-description:`Fresh manure. Wet soil.
-Animal presence`,
-material:"Birch Tar, Civette, Hay, Indole",
-presented: "GRAD'show, Luca School of Arts Brussels (2025)"
-},
-{
-number:"g.WO.04",
-code:"gWO04",
-archive:"24110004",
-date:"2024",
-classification:"Immaterial Sculpture",
-description:`Wooden furniture`,
-material:"Cinnamon, Tonka Bean, Tobacco accord, Leather accord, Orange, Pink Pepper, Coffee, Coumarin",
-presented: "GRAD'show, Luca School of Arts Brussels (2025)"
-},
-];
-
-const projects = {
-
-/* WORKS */
-
-cesttoi: {
-
-images: [
-"eetkamer1_jv.jpg",
-"eetkamertijdslabel.jpg"
-],
-
-title: "C'EST TOI QUI PARS (2026)",
-
-subtitle: `
-stainless steel, fan, ESP32 microcontroller, g.JV.01 (body odor tincture), air, variable dimensions
-`,
-
-text: `
-
-<p>
-A trace of bodily presence is dispersed throughout the rooms of Hoste-Huis through a ventilation system. The installation consists of a material that unfolds through air, movement, and time. Acting as a sculptural lung, the system draws in, releases, and redistributes what would normally fade from a space.
-</p>
-
-<p>
-The work explores presence as a condition that emerges through transformation and persists only through its gradual withdrawal.
-</p>
-
-<p>
-Supported by Noctua
-</p>
-`
-
-},
-
-pearls: {
-
-images: [
-"JVpinkpearls.jpg",
-
-],
-
-title: "PINK PEAR(L)S (2026)",
-
-subtitle: `
-stainless steel, glass, g.PP.10 scent composition, air, 4 x 4 cm`,
-
-text: `
-
-
-
-`
-
-},
-
-left: {
-
-images: [
-"left.jpg",
- "leftcloseup.jpg"
-
-],
-
-title: "LEFT (2026)",
-
-subtitle: `
-wood, metal, lipstick-shaped relief, g.MB.03 scent composition, 30 × 26 × 110 cm`,
-
-text: `
-
-
-
-`
-
-},
-
-memory: {
-
-images: [
-"De Geur van Herinnering_Julie Vanlook_03.jpg"
-],
-
-title: "SCENT MEMORY (2025)",
-
-text: `
-
-wood, metal, lipstick-shaped relief, scent composition g.AV.03, g.BL.04, g.MB.03, g.NA.07, g.OH.02, g.WO.04, variable dimensions
-
-`
-
-},
-
-apreslapluie: {
-
-images: [
-""
-],
-
-title: "",
-
-text: `
-
-
-
-`
-
-},
-
-mange: {
-
-images: [
-""
-],
-
-title: "",
-
-text: `
-
-
-
-`
-
-},
-
-
-
-}
-
-let currentProject = null
-let currentImage = 0
-
-/* MENU */
-
-function toggleMenu(id){
-
-document
-.getElementById(id)
-.classList
-.toggle("active")
-
-}
-
-/* OPEN PROJECT */
-
-function openProject(id){
-
-hideIntro();
-
-currentProject = projects[id]
-
-if(!currentProject){
-
-console.log("Project not found:", id)
-return
-
-}
-
-currentImage = 0
-
-render()
-
-}
-
-/* RENDER */
-
-function render(){
-
-if(!currentProject) return
-
-/* IMAGE */
-
-if(
-currentProject.images &&
-currentProject.images.length > 0
-){
-
-document
-.getElementById("imageContainer")
-.style.display = "block"
-
-document
-.getElementById("projectImage")
-.src =
-currentProject.images[currentImage]
-
-}
-
-else{
-
-document
-.getElementById("imageContainer")
-.style.display = "none"
-
-}
-
-/* TEXT */
-
-document
-.getElementById("description")
-.innerHTML =
-
-`
-<div class="project-content">
-
-<div class="title">
-${currentProject.title}
-</div>
-
-<div class="subtitle">
-${currentProject.subtitle || ""}
-</div>
-
-${currentProject.text}
-
-</div>
-`
-
-/* CONTROLS */
-
-if(
-currentProject.images &&
-currentProject.images.length > 1
-){
-
-document
-.getElementById("controls")
-.innerHTML =
-
-`
-<span class="image-count">
-${currentImage + 1} of ${currentProject.images.length}
-</span>
-
-<button onclick="prevImage()">
-previous
-</button>
-
-<span class="control-divider"></span>
-
-<button onclick="nextImage()">
-next
-</button>
-`;
-
-}
-
-else{
-
-document
-.getElementById("controls")
-.innerHTML = "";
-
-}
-
-}
-
-/* NEXT IMAGE */
-
-function nextImage(){
-
-if(!currentProject) return
-
-currentImage++
-
-if(currentImage >= currentProject.images.length){
-
-currentImage = 0
-
-}
-
-render()
-
-}
-
-/* PREVIOUS IMAGE */
-
-function prevImage(){
-
-if(!currentProject) return
-
-currentImage--
-
-if(currentImage < 0){
-
-currentImage =
-currentProject.images.length - 1
-
-}
-
-render()
-
-}
-
-/* ABOUT */
-
- function hideIntro() {
-    document.getElementById("intro").style.display = "none";
-}
-
-function showIntro() {
-    document.getElementById("intro").style.display = "block";
-}
-function showAbout(){
-
+    resetView();
     hideIntro();
-    currentProject = null;
+    openList(null);
+    setActiveNav("nav-contact");
 
-    document.getElementById("imageContainer").style.display = "none";
-    document.getElementById("controls").innerHTML = "";
+    $("description").innerHTML = `
 
-    document.getElementById("description").innerHTML = `
+<div class="contact">
 
-<div class="about">
+<p>For commissions, exhibitions, collaborations, publications, or other inquiries</p>
 
-<p>
-Julie Vanlook (b. 2003) is an olfactory artist based in Brussels. Her practice begins with scent as a material that cannot be fixed, owned, or fully contained. Working through processes of extraction, composition, and diffusion, she creates situations in which invisible traces become temporarily present.
-<br><br>
-Vanlook’s works unfold through duration, proximity, and encounter. They move between the intimate and the shared, using scent to activate memories, bodies, and spaces without prescribing a singular meaning. By treating smell as both residue and transformation, her practice considers how presence can be sensed through what is already disappearing.</p>
-
-<p class="separator">.</p>
-<p class="separator">.</p>
-
-<p>
-EXHIBITIONS
-</p>
-
-<p>
-<em>The Never Ending</em><br>
-2026/06/19 - 2026/06/22<br>
-Hoste-Huis, Hasselt<br>
-Group
-
-</p>
-
-<p>
-<em>As If More Could Save Us</em><br>
-2026/03/05 - 2026/04/02<br>
-Kunsthal, Ghent<br>
-Group
-
-</p>
-
-<p>
-<em>Fun, Fun</em><br>
-2026/04/08 - 2026/04/11<br>
-Zsenne Artlab, Brussels<br>
-Duo
-
-</p>
-
-<p>
-<em>All That Was Left Was The Ache</em><br>
-2026/03/05 - 2026/04/02 <br>
-Pilar, Brussels<br>
-Group
-</p>
-
-<p>
-<em>Everything Has To Go</em><br>
-2025/07/18 - 2025/07/27 <br>
-Giftshop, Ghent<br>
-Group
-</p>
-
-<p>
-<em>GRAD'show</em><br>
-2025/06/27 - 2025/06/29 <br>
-LUCA School of Arts, Brussels<br>
-Group
-</p>
-
-<p>
-<em>Here Be Dragons</em><br>
-2025/02/20 - 2025/02/21 <br>
-Terrarium, Brussels<br>
-Group
-</p>
-
-<p>
-<em>Common Grounds</em><br>
-2024/12/12<br>
-BacArtLab, Louvain <br>
-Event
-</p>
-
-<p>
-<em>Caravella</em><br>
-2024/05/04<br>
-U.square, Brussels<br>
-Event
-</p>
-
-
-
-<p>
-PRESS
-</p>
-
-<p>
-Interview in Kunstletters Magazine #031<br>
-2025
-</p>
-
-<p>
-The Design Class of 2025 <br>
-Featured in Flanders DC’s selection of the 25 best graduation projects, curated by Mies Van Roy<br>
-2025
-</p>
-
-<p>
-TALKS
-</p>
-
-<p>
-Kunstletters Live (#031)<br>
-Conversation with Emma Vanpaemel<br>
-2025
-</p>
-
-</div>
-
-`;
-}
-
- function showContact(){
-
-    hideIntro();
-    currentProject = null;
-
-    document.getElementById("imageContainer").style.display = "none";
-    document.getElementById("controls").innerHTML = "";
-
-    document.getElementById("description").innerHTML = `
-
-    <div class="contact">
-
-    <p>
-    For commissions, exhibitions, collaborations, publications, or other inquiries
-    </p>
-
-   <p>
+<p style="margin-top:14px">
 [mail]
-<a href="mailto:vanlook.julie@gmail.com">
-vanlook.julie@gmail.com
-</a>
+<a href="mailto:vanlook.julie@gmail.com">vanlook.julie@gmail.com</a>
 <br>[instagram]
-<a href="https://www.instagram.com/julie.vanlook/" target="_blank">
-@julie.vanlook
-</a>
-</p>
-
-    </div>
-
-    `;
-
-}
- 
-function showPublication(id){
-
-hideIntro();
-
-currentProject = null;
-
-document.getElementById("imageContainer").style.display="none";
-document.getElementById("controls").innerHTML="";
-
-if(id === "0520"){
-
-document.getElementById("description").innerHTML = `
-
-<div class="about">
-
-<p>
-<b>05'20"</b>
-</p>
-
-<p>
-Publication<br>
-2025
-</p>
-
-<p>
-Description of the publication.
+<a href="https://www.instagram.com/julie.vanlook/" target="_blank">@julie.vanlook</a>
 </p>
 
 </div>
 
 `;
-
 }
 
-}
-
-/* HOME */
-
-function home(){
-
-    showIntro();
-
-    currentProject = null;
-
-    document.getElementById("imageContainer").style.display = "none";
-    document.getElementById("controls").innerHTML = "";
-    document.getElementById("description").innerHTML = "";
-}
- 
- function showArchive(){
-
-hideIntro();
-currentProject=null;
-
-document.getElementById("imageContainer").style.display="none";
-document.getElementById("controls").innerHTML="";
-
-let html = '<div class="archive-grid">';
-
-archive.forEach(item=>{
-
-html+=`
-
-<div class="archive-item" 
-onclick="openProject('${item.code}')">
-
-<img 
-class="archive-hover-image"
-src="${item.image}"
->
-
-<div class="archive-number">
-${item.number}
-</div>
-
-<div class="archive-table">
-
-<div class="archive-row">
-<div class="archive-label">Archive No.</div>
-<div class="archive-value">${item.archive}</div>
-</div>
-
-<div class="archive-row">
-<div class="archive-label">Date</div>
-<div class="archive-value">${item.date}</div>
-</div>
-
-<div class="archive-row">
-<div class="archive-label">Classification</div>
-<div class="archive-value">${item.classification}</div>
-</div>
-
-<div class="archive-row">
-<div class="archive-label">Origin</div>
-<div class="archive-value">${item.origin}</div>
-</div>
-
-<div class="archive-row">
-<div class="archive-label">Description</div>
-<div class="archive-value">${item.description}</div>
-</div>
-
-<div class="archive-row">
-<div class="archive-label">Material</div>
-<div class="archive-value">${item.material}</div>
-</div>
 
 
-<div class="archive-row">
-    <div class="archive-label">Presented</div>
-    <div class="archive-value">${item.presented || ""}</div>
-</div>
+/* =========================
+   HOVER: namen bij een expositie
+   ========================= */
 
+(function(){
+    const tip = document.getElementById("tip");
 
+    function place(e){
+        const pad = 16;
+        let x = e.clientX + pad;
+        if(x + tip.offsetWidth > window.innerWidth - 20){
+            x = e.clientX - tip.offsetWidth - pad;
+        }
+        let y = e.clientY - 10;
+        if(y + tip.offsetHeight > window.innerHeight - 20){
+            y = window.innerHeight - tip.offsetHeight - 20;
+        }
+        tip.style.left = Math.max(10, x) + "px";
+        tip.style.top = Math.max(10, y) + "px";
+    }
 
-</div>
-
-</div>
-
-`;
-}); 
-  
-html += "</div>";
-
-document.getElementById("description").innerHTML = html;
-
-}
+    document.addEventListener("mousemove", function(e){
+        const el = e.target.closest ? e.target.closest(".expo[data-info]") : null;
+        if(!el){ tip.style.display = "none"; return; }
+        tip.textContent = el.getAttribute("data-info");
+        tip.style.display = "block";
+        place(e);
+    });
+})();
 
 /* START */
 
-home()
+buildMenus();
+home();
 
 </script>
 
 </body>
-
 </html>
