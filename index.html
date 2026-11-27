@@ -17,6 +17,10 @@
 
 <style>
 
+:root{
+    --fs:10.5px; /* één lettergrootte voor de hele site */
+}
+
 *{
     margin:0;
     padding:0;
@@ -27,7 +31,7 @@ body{
     font-family:"Helvetica LT Std", Helvetica, Arial, sans-serif;
     background:white;
     color:black;
-    font-size:11px;
+    font-size:var(--fs);
     line-height:1.35;
     font-weight:400;
     letter-spacing:1px;
@@ -55,11 +59,13 @@ a{ color:inherit; }
 }
 
 .name{
-    font-size:11px;
+    font-size:var(--fs);
     line-height:1.35;
     cursor:pointer;
     width:fit-content;
     margin-bottom:0;
+    font-weight:500;
+    -webkit-text-stroke:.3px black; /* iets vetter, ook als het lettertype geen tussengewicht heeft */
 }
 
 /* quote, alleen op de startpagina, op dezelfde hoogte als JULIE VANLOOK */
@@ -79,8 +85,12 @@ a{ color:inherit; }
     cursor:pointer;
     display:block;
     width:fit-content;
-    margin-top:13px; /* ruimte tussen de groepen, zoals de lege regel in de referentie */
+    margin-top:8px; /* ruimte tussen de menu-items */
+    font-size:var(--fs);
 }
+
+/* dubbele ruimte tussen de naam en WORKS */
+.menu > a:first-child{ margin-top:16px; }
 
 .menu > a:hover,
 .menu > a.active{
@@ -102,6 +112,7 @@ a{ color:inherit; }
     cursor:pointer;
     width:fit-content;
     margin-bottom:3px;
+    font-size:var(--fs);
     text-transform:uppercase;
 }
 
@@ -161,6 +172,7 @@ a{ color:inherit; }
 }
 
 .card-title{
+    font-size:var(--fs);
     text-transform:uppercase;
 }
 
@@ -229,6 +241,9 @@ a{ color:inherit; }
 
 .work-info .year{ margin-bottom:3px; }
 
+/* titel van een werk in cursief als je erop klikt */
+.work-title{ font-style:italic; }
+
 /* scent: weinig tekst, dus onder elkaar in plaats van twee losse kolommen */
 .work.scent-page{
     display:block;
@@ -272,7 +287,7 @@ button{
     background:none;
     border:none;
     cursor:pointer;
-    font-size:11px;
+    font-size:var(--fs);
     font-family:inherit;
     letter-spacing:1px;
     padding:0;
@@ -643,14 +658,6 @@ subtitle:`wood, metal, ‘g.MB.03’ scent composition (birch tar, castoreum, 2,
 text:`
 <p>Presented in All That Was Left Was The Ache (2026) at Pilar Brussels, curated by Maarten Vanermen. The work holds a composed scent based on the artist’s grandmother, which gradually disperses into the space, leaving a metal imprint as its material remainder.</p>
 `
-},
-
-memory:{
-images:["De Geur van Herinnering_Julie Vanlook_03.jpg"],
-title:"SCENT MEMORY",
-year:"2025",
-subtitle:`wood, metal, lipstick-shaped relief, scent composition g.AV.03, g.BL.04, g.MB.03, g.NA.07, g.OH.02, g.WO.04, variable dimensions`,
-text:``
 }
 
 };
@@ -661,8 +668,7 @@ const worksList = [
     { id:"reservoir", label:"Reservoir",        year:"2026" },
     { id:"cesttoi", label:"C'est toi qui pars", year:"2026" },
     { id:"pearls",  label:"Pink pear(l)s",      year:"2026" },
-    { id:"left",    label:"Left",               year:"2026" },
-    { id:"memory",  label:"Scent memory",       year:"2025" }
+    { id:"left",    label:"Left",               year:"2026" }
 ];
 
 let currentProject = null;
@@ -730,9 +736,8 @@ function buildMenus(){
         `<div class="item" data-key="${w.id}" onclick="openProject('${w.id}')">${w.label}</div>`
     ).join("");
 
-    $("list-scents").innerHTML = archive.map(s =>
-        `<div class="item scent" data-key="${s.code}" onclick="openScent('${s.code}')">${s.number}</div>`
-    ).join("");
+    /* bij scents geen lijst in de linkerkolom, alleen het grid (index) rechts */
+    $("list-scents").innerHTML = "";
 }
 
 
@@ -872,7 +877,7 @@ function render(){
         $("description").innerHTML = `
             <div class="work">
                 <div class="work-info">
-                    <div class="title">${currentProject.title}${currentProject.year ? " (" + currentProject.year + ")" : ""}</div>
+                    <div class="title"><span class="work-title">${currentProject.title}</span>${currentProject.year ? " (" + currentProject.year + ")" : ""}</div>
                     <div class="subtitle">${linkScents(currentProject.subtitle)}</div>
                 </div>
                 <div class="work-text">${linkScents(currentProject.text)}</div>
