@@ -171,6 +171,20 @@ a{ color:inherit; }
     display:block;
 }
 
+/* staande foto's: kleiner, hele foto op dezelfde hoogte als de andere vakken, zonder grijs vlak */
+.thumb.portrait{
+    background:none;
+    display:flex;
+    justify-content:center; /* staande foto in het midden van het vlak */
+}
+
+.thumb img.portrait{
+    width:auto;
+    height:100%;
+    max-width:100%;
+    object-fit:contain;
+}
+
 .card-title{
     font-size:var(--fs);
     text-transform:uppercase;
@@ -608,7 +622,7 @@ text:`
 },
 
 reservoir:{
-images:[202609_St Souci-20.jpg],
+images:["202609_St Souci-20.jpg"],
 title:"RESERVOIR",
 year:"2026",
 subtitle:`Antari Z-800 III, aluminum tube, LED, cotton fabric, transparent foil, sulfur, distilled water, ‘g.ZV.09’ scent composition (white musk accord, 3-methyl-5-(2,2,3-trimethylcyclopent-3-en-1-yl)pent-4-en-2-ol, Castor canadensis extract, Juniperus oxycedrus tar, milk and honey accord, 1H-indole), air, DEH3, wood, condensation, AXEO 10A<br>variable dimensions<br>audio 08’00”`,
@@ -774,7 +788,7 @@ function showSection(name){
         cards = worksList.map(w => {
             const p = projects[w.id];
             const img = p.images && p.images[0]
-                ? `<img src="${p.images[0]}" alt="">` : "";
+                ? `<img src="${p.images[0]}" alt="" onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">` : "";
             return `
             <div class="card" onclick="openProject('${w.id}')">
                 <div class="thumb">${img}</div>
@@ -786,7 +800,7 @@ function showSection(name){
     if(name === "scents"){
         cards = archive.map(s => {
             const first = (s.images && s.images[0]) || s.image || TEST_SCENT_IMAGE;
-            const img = first ? `<img src="${first}" alt="">` : "";
+            const img = first ? `<img src="${first}" alt="" onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">` : "";
             return `
             <div class="card" onclick="openScent('${s.code}')">
                 <div class="thumb">${img}</div>
