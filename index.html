@@ -465,7 +465,7 @@ button:hover{ opacity:.45; }
             “TEMPORARILY OFFLINE”
         </div>
 
-        <div id="imageContainer" class="image"><img id="projectImage"></div>
+        <div id="imageContainer" class="image"><img id="projectImage" decoding="async"></div>
         <div id="controls" class="controls"></div>
         <div id="description" class="description"></div>
 
@@ -483,7 +483,7 @@ const archive = [
 {
 number:"g.ZV.09",
 code:"gzv09",
-images:[],
+images:[gzv09.jpg],
 image:"",
 archive:"2690009",
 date:"2026",
@@ -612,6 +612,7 @@ presented:"GRAD'show, Luca School of Arts Brussels, 2025"
 const projects = {
 
 ear:{
+thumb:"ear-thumb.jpg",
 images:["I Put It Up to My Ear, but I Couldn’t Hear Anything 2026_1.jpg","I Put It Up to My Ear, but I Couldn’t Hear Anything 2026_2.jpg","I Put It Up to My Ear, but I Couldn’t Hear Anything 2026_3.jpg"],
 title:"I PUT IT UP TO MY EAR, BUT I COULDN’T HEAR ANYTHING",
 year:"2026",
@@ -772,6 +773,15 @@ function home(){
    titels links onder het menu + grid van 3 rechts in het midden
    ========================= */
 
+/* grid: laad de kleine versie (naam-thumb.jpg) als die bestaat, anders de gewone foto */
+function gridImg(full, explicitThumb){
+    if(!full) return "";
+    const small = explicitThumb || full.replace(/\.[^.]+$/, "-thumb.jpg");
+    return `<img src="${small}" data-full="${full}" alt="" loading="lazy" decoding="async"
+        onerror="if(!this.dataset.fb){ this.dataset.fb = 1; this.src = this.dataset.full; }"
+        onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">`;
+}
+
 function showSection(name){
 
     if(OFFLINE){ showOffline("nav-" + name); return; }
@@ -787,8 +797,7 @@ function showSection(name){
     if(name === "works"){
         cards = worksList.map(w => {
             const p = projects[w.id];
-            const img = p.images && p.images[0]
-                ? `<img src="${p.images[0]}" alt="" onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">` : "";
+            const img = gridImg(p.thumb || (p.images && p.images[0]), p.thumb);
             return `
             <div class="card" onclick="openProject('${w.id}')">
                 <div class="thumb">${img}</div>
@@ -799,8 +808,7 @@ function showSection(name){
 
     if(name === "scents"){
         cards = archive.map(s => {
-            const first = (s.images && s.images[0]) || s.image || TEST_SCENT_IMAGE;
-            const img = first ? `<img src="${first}" alt="" onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">` : "";
+            const img = gridImg((s.images && s.images[0]) || s.image || TEST_SCENT_IMAGE);
             return `
             <div class="card" onclick="openScent('${s.code}')">
                 <div class="thumb">${img}</div>
@@ -857,6 +865,11 @@ function render(){
         $("imageContainer").classList.remove("empty");
         $("projectImage").style.display = "block";
         $("projectImage").src = currentProject.images[currentImage];
+
+        /* de andere foto's van dit werk alvast laden, zodat "next" direct werkt */
+        currentProject.images.forEach(function(src, i){
+            if(i !== currentImage){ new Image().src = src; }
+        });
     } else {
         /* nog geen foto: grijs vlak op dezelfde plek */
         $("imageContainer").classList.add("empty");
