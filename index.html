@@ -5,15 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julie Vanlook</title>
-<meta name="description" content="Julie Vanlook is an olfactory artist based in Brussels, working with scent as a temporal condition in which presence and absence are continuously produced, distributed, and withdrawn through space and time.">
-
+<meta name="description" content= "Julie Vanlook (b. 2003, Belgium) is a Brussels-based olfactory artist whose work challenges established notions of presence, visibility and materiality. Working with scent as both medium and subject, she creates installations in which the invisible takes on a physical presence. Her work questions the boundaries of perception and the conditions through which something comes to exist, be sensed and eventually disappear.">
+<link rel="canonical" href="https://julievanlook.com/">
+    
 <meta property="og:title" content="Julie Vanlook">
 <meta property="og:description" content="Julie Vanlook is a visual and olfactory artist based in Brussels.">
 <meta property="og:image" content="https://julievanlook.com/preview.jpg">
+<meta property="og:url" content="https://julievanlook.com/">
 <meta property="og:type" content="website">
 <meta name="keywords" content="Julie Vanlook, olfactory artist Belgium, scent artist Brussels, Belgian installation artist, geur kunstenaar België, olfactorisch kunstenaar, geurkunst, olfactieve kunst, geurwerk, geurkunstenaar">
 
-<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 
 <style>
 
@@ -211,11 +214,16 @@ a{ color:inherit; }
     overflow:hidden;
 }
 
+.image{ position:relative; }
+
 .image img{
+    position:absolute;
+    top:0;
+    left:0;
     width:100%;
     height:100%;
     object-fit:contain;
-    object-position:left center;
+    object-position:left top;   /* staand en liggend beginnen altijd linksboven */
     display:block;
 }
 
@@ -305,9 +313,16 @@ button{
     font-family:inherit;
     letter-spacing:1px;
     padding:0;
+    color:inherit;                         /* zwart, geen blauwe knoptekst op iPhone */
+    -webkit-appearance:none;
+    appearance:none;
+    -webkit-tap-highlight-color:transparent;
 }
 
-button:hover{ opacity:.45; }
+/* hover alleen met een muis, anders blijft de knop grijs na het tikken */
+@media (hover:hover){
+    button:hover{ opacity:.45; }
+}
 
 .title{
     font-weight:400;
