@@ -655,6 +655,8 @@ text:`
 },
 
 pearls:{
+thumbFill:true, /* foto vult het hele vak in het grid (ook als hij staand is) */
+thumbPos:"50% 50%", /* welk deel van de foto in het midden blijft: "x% y%" */
 images:["pinkpearls.jpg"],
 title:"PINK PEAR(L)S",
 year:"2026",
@@ -774,12 +776,14 @@ function home(){
    ========================= */
 
 /* grid: laad de kleine versie (naam-thumb.jpg) als die bestaat, anders de gewone foto */
-function gridImg(full, explicitThumb){
+function gridImg(full, explicitThumb, fillPos){
     if(!full) return "";
     const small = explicitThumb || full.replace(/\.[^.]+$/, "-thumb.jpg");
-    return `<img src="${encodeURI(small)}" data-full="${encodeURI(full)}" alt="" loading="lazy" decoding="async"
-        onerror="if(!this.dataset.fb){ this.dataset.fb = 1; this.src = this.dataset.full; }"
-        onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">`;
+    /* fillPos: de foto vult het hele vak, ook als hij staand is (bijsnijden), met dit punt in het midden, bv. "50% 40%" */
+    const style = fillPos ? ` style="object-position:${fillPos}"` : "";
+    const portrait = fillPos ? "" : ` onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }"`;
+    return `<img src="${encodeURI(small)}" data-full="${encodeURI(full)}" alt="" loading="lazy" decoding="async"${style}
+        onerror="if(!this.dataset.fb){ this.dataset.fb = 1; this.src = this.dataset.full; }"${portrait}>`;
 }
 
 function showSection(name){
@@ -797,7 +801,7 @@ function showSection(name){
     if(name === "works"){
         cards = worksList.map(w => {
             const p = projects[w.id];
-            const img = gridImg((p.images && p.images[0]) || p.thumb, p.thumb);
+            const img = gridImg((p.images && p.images[0]) || p.thumb, p.thumb, p.thumbFill ? (p.thumbPos || "50% 50%") : null);
             return `
             <div class="card" onclick="openProject('${w.id}')">
                 <div class="thumb">${img}</div>
