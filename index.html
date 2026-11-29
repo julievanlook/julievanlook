@@ -777,7 +777,7 @@ function home(){
 function gridImg(full, explicitThumb){
     if(!full) return "";
     const small = explicitThumb || full.replace(/\.[^.]+$/, "-thumb.jpg");
-    return `<img src="${small}" data-full="${full}" alt="" loading="lazy" decoding="async"
+    return `<img src="${encodeURI(small)}" data-full="${encodeURI(full)}" alt="" loading="lazy" decoding="async"
         onerror="if(!this.dataset.fb){ this.dataset.fb = 1; this.src = this.dataset.full; }"
         onload="if(this.naturalHeight > this.naturalWidth){ this.classList.add('portrait'); this.parentNode.classList.add('portrait'); }">`;
 }
@@ -797,7 +797,7 @@ function showSection(name){
     if(name === "works"){
         cards = worksList.map(w => {
             const p = projects[w.id];
-            const img = gridImg(p.thumb || (p.images && p.images[0]), p.thumb);
+            const img = gridImg((p.images && p.images[0]) || p.thumb, p.thumb);
             return `
             <div class="card" onclick="openProject('${w.id}')">
                 <div class="thumb">${img}</div>
@@ -864,11 +864,11 @@ function render(){
     if(currentProject.images && currentProject.images.length > 0){
         $("imageContainer").classList.remove("empty");
         $("projectImage").style.display = "block";
-        $("projectImage").src = currentProject.images[currentImage];
+        $("projectImage").src = encodeURI(currentProject.images[currentImage]);
 
         /* de andere foto's van dit werk alvast laden, zodat "next" direct werkt */
         currentProject.images.forEach(function(src, i){
-            if(i !== currentImage){ new Image().src = src; }
+            if(i !== currentImage){ new Image().src = encodeURI(src); }
         });
     } else {
         /* nog geen foto: grijs vlak op dezelfde plek */
